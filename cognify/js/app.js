@@ -587,8 +587,8 @@ function logMood(rating) {
 document.addEventListener('DOMContentLoaded', () => {
     window.app = new CogniFiApp();
     
-    // Expose app globally for console debugging
-    if (process?.env?.NODE_ENV === 'development') {
-        window.CogniFi = window.app;
-    }
+    // Expose app globally for console debugging
+    if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'development') {
+        window.CogniFi = window.app;
+    }
 });
